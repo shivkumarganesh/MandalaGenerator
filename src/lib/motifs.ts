@@ -130,10 +130,12 @@ const defs: [string, string, () => Shape[]][] = [
     return one(r);
   }],
   // ── faith ──
-  ['cross', 'Cross', () => union([...one([P(-0.19, -0.5), P(0.19, -0.5), P(0.19, 0.5), P(-0.19, 0.5)]), ...one([P(-0.42, -0.31), P(0.42, -0.31), P(0.42, 0.07), P(-0.42, 0.07)])])],
+  // crosses are drawn at their real proportions (height 1); the frame's aspect matches, so buds stay round.
+  // Latin proportions: the crossbar sits high, so the lower arm is about two and a half times the upper.
+  ['cross', 'Cross', () => union([...one([P(-0.12, -0.5), P(0.12, -0.5), P(0.12, 0.5), P(-0.12, 0.5)]), ...one([P(-0.36, -0.28), P(0.36, -0.28), P(0.36, -0.06), P(-0.36, -0.06)])])],
   ['crossbud', 'Budded cross', () => union([
-    ...one([P(-0.15, -0.4), P(0.15, -0.4), P(0.15, 0.46), P(-0.15, 0.46)]), ...one([P(-0.3, -0.27), P(0.3, -0.27), P(0.3, 0.03), P(-0.3, 0.03)]),
-    ...[[0, -0.4], [0, 0.46], [-0.3, -0.12], [0.3, -0.12]].flatMap(([x, y]) => one(circleRing(0.21, 40, x, y))),
+    ...one([P(-0.1, -0.38), P(0.1, -0.38), P(0.1, 0.4), P(-0.1, 0.4)]), ...one([P(-0.27, -0.27), P(0.27, -0.27), P(0.27, -0.07), P(-0.27, -0.07)]),
+    ...[[0, -0.38], [0, 0.4], [-0.27, -0.17], [0.27, -0.17]].flatMap(([x, y]) => one(circleRing(0.12, 40, x, y))),
   ])],
   ['bethstar', 'Star of Bethlehem', () => {
     // eight rays: a long one down, a tall one up, shorter ones to the sides and diagonals

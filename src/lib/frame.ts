@@ -31,8 +31,8 @@ export const PRESET_FRAMES: { id: string; label: string; motif: string; aspect: 
   { id: 'tree', label: 'Fir tree', motif: 'tree', aspect: 0.8 },
   { id: 'bauble', label: 'Bauble', motif: 'bauble', aspect: 0.86 },
   { id: 'bell', label: 'Bell', motif: 'bell', aspect: 0.92 },
-  { id: 'cross', label: 'Cross', motif: 'cross', aspect: 0.84, cy: -0.12 },
-  { id: 'crossbud', label: 'Budded cross', motif: 'crossbud', aspect: 0.797, cy: -0.117 },
+  { id: 'cross', label: 'Cross', motif: 'cross', aspect: 0.72, cy: -0.17 },
+  { id: 'crossbud', label: 'Budded cross', motif: 'crossbud', aspect: 0.765, cy: -0.176 },
   { id: 'bethstar', label: 'Star of Bethlehem', motif: 'bethstar', aspect: 0.699, cy: -0.102 },
   { id: 'church', label: 'Church', motif: 'church', aspect: 0.787, cy: 0.19 },
 ];
