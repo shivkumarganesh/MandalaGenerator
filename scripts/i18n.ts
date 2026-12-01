@@ -52,7 +52,7 @@ for (const f of files) {
 }
 // names the app generates, and section titles kept in plain tables
 ['Layer {n}', 'Tone {n}', '{name} mandala', '{name} portrait', 'Paper', 'Backplate', 'Dial ring', 'Clock dial', 'My mandala', 'Motif',
-  'Start', 'Motifs', 'Draw', 'Import', 'Project', 'Thanksgiving', 'Christmas', 'Pattern algorithms', 'All styles', 'Free form',
+  'Start', 'Motifs', 'Draw', 'Import', 'Project', 'Thanksgiving', 'Christmas', 'Faith', 'Pattern algorithms', 'All styles', 'Free form',
   'Any', 'Selected: motif ring', 'Selected: disc', 'Selected: pattern curve', 'Selected: brush stroke', 'Dot size', 'Line width'].forEach(add);
 Object.values(STYLE_LABELS).forEach(add);
 [TEMPLATES, MOTIFS, PALETTES, PATTERNS, MACHINES, PRODUCTS, DIALS, PRESET_FRAMES, FONTS].forEach((list) => (list as { label: string }[]).forEach((x) => add(x.label)));

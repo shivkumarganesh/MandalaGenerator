@@ -38,9 +38,9 @@ and seasonal sets.
     • Any shape, not just round: circle, square, rectangle, heart, star, seasonal outlines — or upload your own SVG outline and grow a mandala inside it.
     • Draw your own: sketch freehand and watch every stroke repeat around the centre with mirror symmetry.
     • Use your own artwork: import an SVG, trace a picture, add a name, or turn a photo into a layered portrait.
-    • Endless designs: 66 templates, 23 styles and a Surprise me button that makes a new design on every press, with the layer count you choose (3–8).
+    • Endless designs: 73 templates, 23 styles and a Surprise me button that makes a new design on every press, with the layer count you choose (3–8).
     • Made into things: wall art, clocks with a dial and hands preview, coasters, ornaments, earrings and trivets.
-    • Seasonal collections: 18 Christmas and 13 Thanksgiving designs, plus spirograph, rose-curve and star-polygon patterns.
+    • Seasonal collections: 18 Christmas, 13 Thanksgiving and 7 cross, star and chapel designs, plus spirograph, rose-curve and star-polygon patterns.
 
     START IN SECONDS
     • Pick a template, or choose a layout, a style and a number of layers and press Surprise me. "More like this" keeps the style and colours and gives you a sibling.

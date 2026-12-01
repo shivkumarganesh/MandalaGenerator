@@ -129,6 +129,22 @@ const defs: [string, string, () => Shape[]][] = [
     for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2; r.push({ x: pat[i % 4] * Math.sin(a), y: -pat[i % 4] * Math.cos(a) }); }
     return one(r);
   }],
+  // ── faith ──
+  ['cross', 'Cross', () => union([...one([P(-0.19, -0.5), P(0.19, -0.5), P(0.19, 0.5), P(-0.19, 0.5)]), ...one([P(-0.42, -0.31), P(0.42, -0.31), P(0.42, 0.07), P(-0.42, 0.07)])])],
+  ['crossbud', 'Budded cross', () => union([
+    ...one([P(-0.15, -0.4), P(0.15, -0.4), P(0.15, 0.46), P(-0.15, 0.46)]), ...one([P(-0.3, -0.27), P(0.3, -0.27), P(0.3, 0.03), P(-0.3, 0.03)]),
+    ...[[0, -0.4], [0, 0.46], [-0.3, -0.12], [0.3, -0.12]].flatMap(([x, y]) => one(circleRing(0.21, 40, x, y))),
+  ])],
+  ['bethstar', 'Star of Bethlehem', () => {
+    // eight rays: a long one down, a tall one up, shorter ones to the sides and diagonals
+    const tips = [0.66, 0.52, 0.58, 0.52, 1, 0.52, 0.58, 0.52], r: Ring = [];
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2, b = a + Math.PI / 8;
+      r.push({ x: tips[i] * Math.sin(a), y: -tips[i] * Math.cos(a) }, { x: 0.28 * Math.sin(b), y: -0.28 * Math.cos(b) });
+    }
+    return one(r);
+  }],
+  ['church', 'Church', () => one(sym([P(0, 0.5), P(0.5, 0.5), P(0.5, 0.1), P(0.3, -0.04), P(0.3, -0.1), P(0.11, -0.3), P(0.11, -0.42), P(0.025, -0.62), P(0.025, -0.66), P(0.075, -0.66), P(0.075, -0.71), P(0.025, -0.71), P(0.025, -0.77)], P(0, -0.77)))],
 ];
 
 // ── harvest ──

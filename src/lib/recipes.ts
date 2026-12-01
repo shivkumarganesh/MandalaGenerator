@@ -22,6 +22,7 @@ export const PALETTES: Palette[] = [
   { id: 'christmas', label: 'Christmas', colors: ['#16321f', '#2f6b45', '#9c1b25', '#c8323a', '#d9a441', '#fbf1d8'] },
   { id: 'frost', label: 'Frost', colors: ['#0d2640', '#1f4f7a', '#5c9bc4', '#a8d3ea', '#e3f2fa', '#ffffff'] },
   { id: 'nordic', label: 'Nordic red', colors: ['#6b101b', '#a51c27', '#f3ece0', '#c8323a', '#fff9f0', '#a51c27'] },
+  { id: 'heritage', label: 'Heritage', colors: ['#5a2f1c', '#2f5d62', '#8fa878', '#d9822b', '#e9b872', '#f3d9a4'] },
   { id: 'mono', label: 'Monochrome', colors: ['#1c1c1f', '#3d3e42', '#6f7177', '#a5a7ad', '#d6d8db', '#f6f6f7'] },
 ];
 
@@ -551,6 +552,14 @@ export const TEMPLATES: Template[] = [
   { id: 'x-nordic', label: 'Nordic tile', style: 'starlace', seed: 326, palette: 'nordic', shape: 'square', layers: 5, group: 'Christmas' },
   { id: 'x-mint', label: 'Peppermint', style: 'swirl', seed: 249, palette: 'nordic', shape: 'circle', layers: 4, group: 'Christmas' },
   { id: 'x-bellp', label: 'Bell ornament', style: 'gothic', seed: 284, palette: 'christmas', shape: 'bell', layers: 4, group: 'Christmas', hang: 3 },
+  // Faith
+  { id: 'fa-olive', label: 'Olive branch cross', style: 'filigree', seed: 412, palette: 'heritage', shape: 'cross', layers: 5, group: 'Faith' },
+  { id: 'fa-gothic', label: 'Gothic cross', style: 'gothic', seed: 431, palette: 'walnut', shape: 'cross', layers: 5, group: 'Faith' },
+  { id: 'fa-lace', label: 'Lace cross', style: 'starlace', seed: 447, palette: 'wood', shape: 'cross', layers: 4, group: 'Faith' },
+  { id: 'fa-rose', label: 'Rose cross', style: 'filigree', seed: 455, palette: 'berry', shape: 'crossbud', layers: 4, group: 'Faith' },
+  { id: 'fa-bud', label: 'Budded cross', style: 'swirl', seed: 462, palette: 'forest', shape: 'crossbud', layers: 4, group: 'Faith' },
+  { id: 'fa-star', label: 'Star of Bethlehem', style: 'filigree', seed: 470, palette: 'heritage', shape: 'bethstar', layers: 4, group: 'Faith' },
+  { id: 'fa-church', label: 'Chapel window', style: 'gothic', seed: 481, palette: 'heritage', shape: 'church', layers: 5, group: 'Faith' },
   // Thanksgiving
   { id: 't-turkey', label: 'Turkey', style: 'thanksgiving', variant: 'turkey', seed: 61, palette: 'harvest', layers: 6, group: 'Thanksgiving' },
   { id: 't-turkey-r', label: 'Turkey panel', style: 'thanksgiving', variant: 'turkey-wide', seed: 62, palette: 'autumn', shape: 'rect', layers: 6, group: 'Thanksgiving' },

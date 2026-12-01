@@ -171,7 +171,7 @@ function Templates() {
           </div>
         </div>
       </div>
-      {[['Thanksgiving', TEMPLATES.filter((t) => t.group === 'Thanksgiving')], ['Christmas', TEMPLATES.filter((t) => t.group === 'Christmas')], ['Pattern algorithms', TEMPLATES.filter((t) => t.group === 'Pattern algorithms')], ['All styles', TEMPLATES.filter((t) => !t.group)]].map(([title, list]) => (
+      {[['Thanksgiving', TEMPLATES.filter((t) => t.group === 'Thanksgiving')], ['Christmas', TEMPLATES.filter((t) => t.group === 'Christmas')], ['Faith', TEMPLATES.filter((t) => t.group === 'Faith')], ['Pattern algorithms', TEMPLATES.filter((t) => t.group === 'Pattern algorithms')], ['All styles', TEMPLATES.filter((t) => !t.group)]].map(([title, list]) => (
         <div key={title as string}>
           <div className="gen-rail-content"><h4>{t(title as string)} ({(list as Template[]).length})</h4></div>
           <div className="thumb-grid" role="listbox" aria-label={t(title as string)}>
