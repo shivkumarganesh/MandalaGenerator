@@ -58,7 +58,10 @@ for (const d0 of designs) {
     check(cuts.every((c) => /^<\?xml[^]*viewBox="0 0 [\d.]+ [\d.]+"[^]*#FE0002/.test(layerSvg(c))), `${d.name}: layer SVG malformed`);
     check(sheetSvg(cuts).includes('mm"'), `${d.name}: sheet SVG not in mm`);
     const stats = computeStats(d, stack);
-    check(stats.sizeX > 130 && stats.sizeX < 260, `${d.name}: unexpected size ${stats.sizeX}`);
+    // a design that opens as a product (the snowflake ornament) is already at that product's size
+    const made = PRODUCTS.find((p) => p.id === d.product);
+    if (made) { if (d === d0) check(Math.abs(Math.max(stats.sizeX, stats.sizeY) - made.size) < 1.5, `${d.name}: should open at ${made.size} mm, is ${Math.max(stats.sizeX, stats.sizeY)}`); } // the backplate variant adds its margin
+    else check(stats.sizeX > 130 && stats.sizeX < 260, `${d.name}: unexpected size ${stats.sizeX}`);
     // meshes
     const tiers = printTiers(d, stack, true);
     for (const t of tiers) {
@@ -177,6 +180,8 @@ check(!templateDesign(TEMPLATES.find((x) => !x.group)!).theme, 'non-Christmas te
     check(JSON.stringify(buildStack({ ...c, hands: false })) === JSON.stringify(buildStack({ ...c, hands: true })), `${st}: clock hands must never change the geometry`);
   }
 }
+// every Christmas variant can come out of Surprise me, with any layer count
+for (let seed = 1; seed <= 40; seed++) { const g = generate(seed * 104729, 'christmas', undefined, 3 + (seed % 6)); check(g.layers.length > 0, `christmas seed ${seed}: no layers`); }
 check(TEMPLATES.length >= 20 && new Set(TEMPLATES.map((t) => t.id)).size === TEMPLATES.length, 'expected 20+ unique templates');
 // every style, many seeds: no two designs alike, none broken
 for (const st of STYLES) {

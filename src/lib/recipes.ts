@@ -23,6 +23,7 @@ export const PALETTES: Palette[] = [
   { id: 'frost', label: 'Frost', colors: ['#0d2640', '#1f4f7a', '#5c9bc4', '#a8d3ea', '#e3f2fa', '#ffffff'] },
   { id: 'nordic', label: 'Nordic red', colors: ['#6b101b', '#a51c27', '#f3ece0', '#c8323a', '#fff9f0', '#a51c27'] },
   { id: 'heritage', label: 'Heritage', colors: ['#5a2f1c', '#2f5d62', '#8fa878', '#d9822b', '#e9b872', '#f3d9a4'] },
+  { id: 'birch', label: 'Birch', wood: true, colors: ['#b38c58', '#c69f6b', '#d5b180', '#e2c497', '#ecd5b0', '#f5e5ca'] },
   { id: 'mono', label: 'Monochrome', colors: ['#1c1c1f', '#3d3e42', '#6f7177', '#a5a7ad', '#d6d8db', '#f6f6f7'] },
 ];
 
@@ -274,11 +275,11 @@ function filigree(style: Style, rnd: () => number, count?: number): Layer[] {
 // ── Christmas ───────────────────────────────────────────────────────────────
 
 export const XMAS_FIGURES = ['reindeer', 'santa', 'snowman', 'gingerbread', 'stocking', 'bell-art'] as const;
-export const XMAS_VARIANTS = ['snowflake', 'wreath', 'trees', 'poinsettia', 'bells', 'star', ...XMAS_FIGURES] as const;
+export const XMAS_VARIANTS = ['snowflake', 'wreath', 'trees', 'poinsettia', 'bells', 'star', ...XMAS_FIGURES, 'flake'] as const;
 export type XmasVariant = (typeof XMAS_VARIANTS)[number];
 const XMAS_PALETTE: Record<string, string[]> = {
   santa: ['christmas', 'nordic'], snowman: ['frost', 'christmas'], gingerbread: ['terracotta', 'christmas', 'wood'], stocking: ['christmas', 'nordic'], 'bell-art': ['christmas', 'nordic', 'frost'],
-  snowflake: ['frost'], wreath: ['christmas'], trees: ['christmas', 'forest', 'frost'], poinsettia: ['christmas'], bells: ['christmas', 'nordic'], star: ['christmas', 'frost', 'nordic'], reindeer: ['christmas', 'frost', 'nordic'],
+  snowflake: ['frost'], flake: ['birch', 'frost', 'wood'], wreath: ['christmas'], trees: ['christmas', 'forest', 'frost'], poinsettia: ['christmas'], bells: ['christmas', 'nordic'], star: ['christmas', 'frost', 'nordic'], reindeer: ['christmas', 'frost', 'nordic'],
 };
 
 /** Festive designs built from the seasonal motifs. Every proportion is jittered by the seed. */
@@ -303,6 +304,31 @@ function christmas(variant: XmasVariant, rnd: () => number, count?: number): Lay
       add(els);
     }
     add([ring({ motif: 'sparkle', count: 1, radius: 0, length: R * 0.26, width: R * 0.26 }), ring({ op: 'cut', motif: 'circle', count: 1, radius: 0, length: R * 0.06, width: R * 0.06 })]);
+  } else if (variant === 'flake') {
+    // A fretwork snowflake ornament, after the classic wooden ones: a six-armed silhouette with
+    // ringed knobs on the arm tips and scrolls between the arms, then tiers of outlined pointed
+    // petals that alternate round the centre, and a small flower with a hole on top.
+    // Line widths are set for an 80 mm ornament (about 1.6 mm after scaling).
+    const wall = R * 0.055, arm = j(0.42, 0.06), knob = R * j(0.17, 0.05);
+    add([
+      disc({ outer: R * 0.36, edge: 'scallop', lobes: 12, depth: R * 0.03 }),
+      ring({ motif: 'snowarm', count: 6, radius: R * 0.48, length: R * 0.8, width: R * arm }),
+      ring({ motif: 'circle', count: 6, radius: R * 0.9, length: knob, width: knob }),
+      ring({ op: 'cut', motif: 'circle', count: 6, radius: R * 0.9, length: knob * 0.52, width: knob * 0.52 }), // the top one takes the ribbon
+      ring({ motif: 'scroll', count: 6, radius: R * 0.55, length: R * 0.4, width: R * 0.42, rotate: 30 }),
+      ring({ motif: 'spear', count: 6, radius: R * 0.7, length: R * 0.26, width: R * 0.11, rotate: 30 }),
+    ]);
+    const tiers = Math.max(1, L - 2);
+    for (let k = 0; k < tiers; k++) {
+      const s = 1 - (0.55 * k) / Math.max(1, tiers), rot = k % 2 ? 30 : 0;
+      const els: Element[] = k % 2
+        ? [ring({ motif: 'petal', count: 6, radius: R * 0.46 * s, length: R * 0.56 * s, width: R * 0.3 * s, rotate: rot, outline: wall })]
+        : [ring({ motif: 'lotus', count: 6, radius: R * 0.42 * s, length: R * 0.66 * s, width: R * 0.3 * s, rotate: rot, outline: wall }),
+          ring({ motif: 'kite', count: 6, radius: R * 0.34 * s, length: R * 0.44 * s, width: R * 0.2 * s, rotate: rot + 30, outline: wall })];
+      els.push(disc({ outer: R * 0.17 * s }));
+      add(els);
+    }
+    add([ring({ motif: 'petal', count: 6, radius: R * 0.14, length: R * 0.2, width: R * 0.11, rotate: tiers % 2 ? 0 : 30 }), disc({ outer: R * 0.085 }), ring({ op: 'cut', motif: 'circle', count: 1, radius: 0, length: R * 0.04, width: R * 0.04 })]);
   } else if (variant === 'wreath') {
     const n = pick([14, 16, 18]), mid = R * j(0.74, 0.03);
     const pitch = (2 * Math.PI * mid) / n;
@@ -529,11 +555,13 @@ export function generate(seed: number, style?: Style, paletteId?: string, layers
   return colourGenerated(d, pal);
 }
 
-export interface Template { id: string; label: string; style: Style; seed: number; palette: string; shape?: string; layers?: number; variant?: string; group?: string; hang?: number }
+/** `product` opens the template already set up as that product (size, holes, loop); `loop: false` keeps the ornament loop off. */
+export interface Template { id: string; label: string; style: Style; seed: number; palette: string; shape?: string; layers?: number; variant?: string; group?: string; hang?: number; product?: string; loop?: boolean }
 
 // 26 starting points: the open line-work styles in every format first, then the solid-tier classics.
 export const TEMPLATES: Template[] = [
   // Christmas
+  { id: 'x-flake', label: 'Snowflake ornament', style: 'christmas', variant: 'flake', seed: 35, palette: 'birch', layers: 4, group: 'Christmas', product: 'ornament', loop: false },
   { id: 'x-snow', label: 'Snow crystal', style: 'christmas', variant: 'snowflake', seed: 31, palette: 'frost', layers: 5, group: 'Christmas' },
   { id: 'x-wreath', label: 'Holly wreath', style: 'christmas', variant: 'wreath', seed: 32, palette: 'christmas', layers: 5, group: 'Christmas' },
   { id: 'x-trees', label: 'Fir tree ring', style: 'christmas', variant: 'trees', seed: 33, palette: 'christmas', layers: 5, group: 'Christmas' },

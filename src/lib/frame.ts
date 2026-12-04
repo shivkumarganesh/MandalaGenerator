@@ -4,6 +4,7 @@ import { bbox, mapShapes, union } from './geom';
 import { scaleDesign, shapesFar, layerShapes } from './build';
 import { builtinMotif } from './motifs';
 import { fromTemplate, type Template } from './recipes';
+import { PRODUCTS, applyProduct } from './presets';
 
 /** Unit-box artwork → a filled, centred outline whose longer side is `size` mm. */
 export function makeFrame(unit: Shape[], aspect: number, size: number, name: string): Frame {
@@ -60,5 +61,8 @@ export function fitToFrame(d: Design, frame: Frame | null | undefined): Design {
 /** A template as a ready design, including its panel shape. */
 export function templateDesign(t: Template, layers?: number): Design {
   const d = fromTemplate(t, layers);
-  return t.shape ? fitToFrame(d, presetFrame(t.shape, 200)) : d;
+  const shaped = t.shape ? fitToFrame(d, presetFrame(t.shape, 200)) : d;
+  const product = PRODUCTS.find((p) => p.id === t.product);
+  const made = product ? applyProduct(shaped, product) : shaped;
+  return t.loop === false ? { ...made, loop: false } : made;
 }

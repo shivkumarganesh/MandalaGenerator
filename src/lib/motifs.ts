@@ -2,7 +2,7 @@
 // to track) and normalised into a unit box centred on the origin: x across, y along the radius,
 // with the tip at y = -0.5 pointing AWAY from the mandala centre.
 import type { Pt, Ring, Shape } from './types';
-import { circleRing, difference, signedArea, union } from './geom';
+import { circleRing, difference, signedArea, strokeToShapes, union } from './geom';
 import { REINDEER_ASPECT, REINDEER_LINES, REINDEER_SOLID } from './reindeer';
 import { FIGURE_DATA } from './figureData';
 
@@ -128,6 +128,15 @@ const defs: [string, string, () => Shape[]][] = [
     const pat = [1, 0.26, 0.5, 0.26];
     for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2; r.push({ x: pat[i % 4] * Math.sin(a), y: -pat[i % 4] * Math.cos(a) }); }
     return one(r);
+  }],
+  ['scroll', 'Scroll', () => {
+    // a pair of curls back to back on a short stem, like the lacy edge of a fretwork snowflake.
+    // The line is thick for its size so the curls stay cuttable on small ornaments.
+    const right: Pt[] = [P(0, 0.5), P(0, 0.08)];
+    const c = P(0.27, -0.12);
+    for (let i = 0; i <= 26; i++) { const th = Math.PI * (1 + (1.65 * i) / 26), r = 0.22 - 0.1 * (i / 26); right.push(P(c.x + r * Math.cos(th), c.y + r * Math.sin(th))); }
+    const left = right.map((q) => P(-q.x, q.y));
+    return union([...strokeToShapes([{ pts: right, closed: false }, { pts: left, closed: false }], 0.13), ...one(circleRing(0.075, 24, 0, -0.06))]);
   }],
   // ── faith ──
   // crosses are drawn at their real proportions (height 1); the frame's aspect matches, so buds stay round.
